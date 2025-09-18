@@ -1,0 +1,211 @@
+<div class="earnings-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>💰 Earnings Dashboard</h1>
+    <p>Track your delivery earnings and performance</p>
+  </div>
+
+  <!-- Earnings Summary Cards -->
+  <div class="earnings-summary">
+    <div class="earning-card" *ngFor="let earning of earningsSummary" [style.background]="earning.gradient">
+      <div class="card-header">
+        <span class="card-icon">{{ earning.icon }}</span>
+        <div class="trend" *ngIf="earning.percentage">
+          <span class="trend-arrow" [class.trend-up]="earning.trend === 'up'"
+            [class.trend-down]="earning.trend === 'down'">
+            {{ earning.trend === 'up' ? '↗' : '↘' }}
+          </span>
+          <span class="trend-percentage">{{ earning.percentage }}%</span>
+        </div>
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">{{ earning.title }}</h3>
+        <div class="card-amount">{{ formatCurrency(earning.amount) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <!-- Chart Controls -->
+    <div class="chart-controls">
+      <h2>📈 Earnings Analytics Dashboard</h2>
+      <div class="view-toggle">
+        <button class="toggle-btn" [class.active]="activeView === 'daily'" (click)="setActiveView('daily')">
+          Daily
+        </button>
+        <button class="toggle-btn" [class.active]="activeView === 'weekly'" (click)="setActiveView('weekly')">
+          Weekly
+        </button>
+        <button class="toggle-btn" [class.active]="activeView === 'monthly'" (click)="setActiveView('monthly')">
+          Monthly
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Chart Container -->
+    <div class="primary-chart-container">
+      <div class="chart-card primary-chart">
+        <div class="chart-header">
+          <h3>{{ getViewTitle() }}</h3>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-color primary"></span>
+              Earnings Trend
+            </span>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="chartData"
+            [options]="chartOptions"
+            [type]="chartType"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Chart Grid -->
+    <div class="multi-chart-grid">
+      <!-- Daily Breakdown Doughnut Chart -->
+      <div class="chart-card doughnut-chart">
+        <div class="chart-header">
+          <h3>🍩 Daily Breakdown</h3>
+          <span class="chart-value">{{ formatCurrency(getTotalDailyEarnings()) }}</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="dailyBreakdownData"
+            [options]="doughnutOptions"
+            type="doughnut"
+          ></canvas>
+        </div>
+        <div class="chart-insights">
+          <div class="insight-item">
+            <span class="insight-label">Peak Hour</span>
+            <span class="insight-value">12-2 PM</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-label">Avg/Hour</span>
+            <span class="insight-value">₹156</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Comparison Bar Chart -->
+      <div class="chart-card bar-chart">
+        <div class="chart-header">
+          <h3>📊 Weekly Comparison</h3>
+          <span class="chart-badge positive">+12% vs last week</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="weeklyComparisonData"
+            [options]="barOptions"
+            type="bar"
+          ></canvas>
+        </div>
+        <div class="chart-insights">
+          <div class="insight-item">
+            <span class="insight-label">Best Day</span>
+            <span class="insight-value">Saturday</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-label">Growth</span>
+            <span class="insight-value">+₹230</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Trends Line Chart -->
+      <div class="chart-card line-chart">
+        <div class="chart-header">
+          <h3>📈 Monthly Trends</h3>
+          <div class="trend-indicator positive">
+            <span class="trend-arrow">↗</span>
+            <span class="trend-value">+15.3%</span>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="monthlyTrendsData"
+            [options]="lineOptions"
+            type="line"
+          ></canvas>
+        </div>
+        <div class="chart-insights">
+          <div class="insight-item">
+            <span class="insight-label">Peak Month</span>
+            <span class="insight-value">December</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-label">Projection</span>
+            <span class="insight-value">₹38K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Type Distribution Pie Chart -->
+      <div class="chart-card pie-chart">
+        <div class="chart-header">
+          <h3>🥘 Order Categories</h3>
+          <span class="chart-total">Total: 847 orders</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas
+            baseChart
+            [data]="orderTypeData"
+            [options]="pieOptions"
+            type="pie"
+          ></canvas>
+        </div>
+        <div class="chart-insights">
+          <div class="insight-item">
+            <span class="insight-label">Top Category</span>
+            <span class="insight-value">Food (65%)</span>
+          </div>
+          <div class="insight-item">
+            <span class="insight-label">Avg Value</span>
+            <span class="insight-value">₹385</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance Stats -->
+  <div class="performance-stats">
+    <div class="stat-item">
+      <div class="stat-icon">🚗</div>
+      <div class="stat-content">
+        <div class="stat-label">Total Deliveries</div>
+        <div class="stat-value">1,247</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-content">
+        <div class="stat-label">Average Rating</div>
+        <div class="stat-value">4.8</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-content">
+        <div class="stat-label">Avg. Per Delivery</div>
+        <div class="stat-value">₹117</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-content">
+        <div class="stat-label">Success Rate</div>
+        <div class="stat-value">98.5%</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,323 @@
+<div class="report-issue-container">
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="icon-report">📝</i>
+        Report Issue
+      </h1>
+      <div class="help-info">
+        <span class="help-text">Need help? Contact support</span>
+        <div class="support-badge">
+          <i class="icon">📞</i>
+          <span>+91 98765 00000</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Quick Report Section -->
+    <section class="quick-report-section">
+      <div class="section-header">
+        <h2>Quick Issue Report</h2>
+        <p class="section-description">Select a common issue or describe a custom problem</p>
+      </div>
+
+      <!-- Quick Issues Grid -->
+      <div class="quick-issues-grid">
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">📍</div>
+          <div class="issue-info">
+            <h3>Wrong Address</h3>
+            <p>Customer provided incorrect delivery address</p>
+          </div>
+        </button>
+
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">🚪</div>
+          <div class="issue-info">
+            <h3>No Answer</h3>
+            <p>Customer not responding to calls/door</p>
+          </div>
+        </button>
+
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">🚗</div>
+          <div class="issue-info">
+            <h3>Vehicle Problem</h3>
+            <p>Issue with delivery vehicle</p>
+          </div>
+        </button>
+
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">🌭</div>
+          <div class="issue-info">
+            <h3>Food Quality</h3>
+            <p>Problem with food quality or packaging</p>
+          </div>
+        </button>
+
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">💰</div>
+          <div class="issue-info">
+            <h3>Payment Issue</h3>
+            <p>Problem with payment or cash handling</p>
+          </div>
+        </button>
+
+        <button class="quick-issue-card" type="button">
+          <div class="issue-icon">⚙️</div>
+          <div class="issue-info">
+            <h3>Other Issue</h3>
+            <p>Something else not listed above</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Detailed Report Section -->
+    <section class="detailed-report-section">
+      <div class="section-header">
+        <h2>Detailed Report</h2>
+        <p class="section-description">Provide more details about the issue</p>
+      </div>
+
+      <div class="report-form-card">
+        <form class="report-form">
+          <!-- Order Selection -->
+          <div class="form-group">
+            <label for="order-select" class="form-label">
+              <i class="icon">📋</i>
+              <span>Related Order (Optional)</span>
+            </label>
+            <select id="order-select" class="form-select">
+              <option value="">Select an order (optional)</option>
+              <option value="FW-2024-105">Order #FW-2024-105 - Atish Kumar</option>
+              <option value="FW-2024-106">Order #FW-2024-106 - Raj Patel</option>
+              <option value="FW-2024-107">Order #FW-2024-107 - Priya Sharma</option>
+            </select>
+          </div>
+
+          <!-- Issue Category -->
+          <div class="form-group">
+            <label for="category-select" class="form-label">
+              <i class="icon">📊</i>
+              <span>Issue Category</span>
+            </label>
+            <select id="category-select" class="form-select" required>
+              <option value="">Select issue category</option>
+              <option value="delivery">Delivery Issue</option>
+              <option value="customer">Customer Related</option>
+              <option value="vehicle">Vehicle Problem</option>
+              <option value="food">Food Quality</option>
+              <option value="payment">Payment Issue</option>
+              <option value="app">App/Technical Issue</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Priority Level -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="icon">⚠️</i>
+              <span>Priority Level</span>
+            </label>
+            <div class="priority-options">
+              <label class="priority-option">
+                <input type="radio" name="priority" value="low" checked>
+                <span class="priority-badge low">
+                  <i class="priority-icon">🟢</i>
+                  <span>Low</span>
+                </span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="medium">
+                <span class="priority-badge medium">
+                  <i class="priority-icon">🟡</i>
+                  <span>Medium</span>
+                </span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="high">
+                <span class="priority-badge high">
+                  <i class="priority-icon">🔴</i>
+                  <span>High</span>
+                </span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="urgent">
+                <span class="priority-badge urgent">
+                  <i class="priority-icon">😨</i>
+                  <span>Urgent</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Issue Description -->
+          <div class="form-group">
+            <label for="description" class="form-label">
+              <i class="icon">📝</i>
+              <span>Issue Description</span>
+            </label>
+            <textarea 
+              id="description" 
+              class="form-textarea" 
+              placeholder="Please describe the issue in detail. Include what happened, when it occurred, and any relevant information that might help us resolve this quickly..."
+              rows="6"
+              required>
+            </textarea>
+            <div class="textarea-footer">
+              <span class="char-count">0 / 500 characters</span>
+            </div>
+          </div>
+
+          <!-- Location Info -->
+          <div class="form-group">
+            <label for="location" class="form-label">
+              <i class="icon">📍</i>
+              <span>Current Location</span>
+            </label>
+            <div class="location-input-group">
+              <input 
+                type="text" 
+                id="location" 
+                class="form-input" 
+                placeholder="Enter your current location or let us detect it"
+                value="MG Road, Koregaon Park, Pune"
+                readonly
+              >
+              <button type="button" class="location-btn">
+                <i class="icon">📡</i>
+                <span>Detect</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Additional Options -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="icon">📧</i>
+              <span>Additional Options</span>
+            </label>
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" name="callback" value="yes">
+                <span class="checkbox-text">
+                  <strong>Request Callback</strong>
+                  <small>Someone from support will call you within 10 minutes</small>
+                </span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="urgent" value="yes">
+                <span class="checkbox-text">
+                  <strong>Mark as Urgent</strong>
+                  <small>This issue requires immediate attention</small>
+                </span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="photo" value="yes">
+                <span class="checkbox-text">
+                  <strong>Attach Photo</strong>
+                  <small>Upload a photo if it helps explain the issue</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary">
+              <i class="icon">📋</i>
+              Save Draft
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="icon">🚀</i>
+              Submit Report
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Recent Reports Section -->
+    <section class="recent-reports-section">
+      <div class="section-header">
+        <h2>Recent Reports</h2>
+        <div class="view-all-link">
+          <a href="#">View All Reports</a>
+        </div>
+      </div>
+
+      <div class="reports-grid">
+        <!-- Recent Report 1 -->
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-id">
+              <strong>Report #REP-001</strong>
+              <span class="report-time">2 hours ago</span>
+            </div>
+            <div class="status-badge resolved">
+              <i class="status-icon">✅</i>
+              <span>Resolved</span>
+            </div>
+          </div>
+          <div class="report-content">
+            <h4>Wrong Address Issue</h4>
+            <p>Customer provided incorrect address for Order #FW-2024-103. Had to call for correct location.</p>
+          </div>
+          <div class="report-footer">
+            <span class="category-tag delivery">Delivery</span>
+            <span class="priority-indicator low">Low Priority</span>
+          </div>
+        </div>
+
+        <!-- Recent Report 2 -->
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-id">
+              <strong>Report #REP-002</strong>
+              <span class="report-time">1 day ago</span>
+            </div>
+            <div class="status-badge in-progress">
+              <i class="status-icon">🔄</i>
+              <span>In Progress</span>
+            </div>
+          </div>
+          <div class="report-content">
+            <h4>App Navigation Issue</h4>
+            <p>GPS navigation in delivery app showing incorrect route. Taking longer than expected for deliveries.</p>
+          </div>
+          <div class="report-footer">
+            <span class="category-tag technical">Technical</span>
+            <span class="priority-indicator medium">Medium Priority</span>
+          </div>
+        </div>
+
+        <!-- Recent Report 3 -->
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-id">
+              <strong>Report #REP-003</strong>
+              <span class="report-time">3 days ago</span>
+            </div>
+            <div class="status-badge pending">
+              <i class="status-icon">⏳</i>
+              <span>Pending</span>
+            </div>
+          </div>
+          <div class="report-content">
+            <h4>Payment Collection Issue</h4>
+            <p>Customer refused to pay cash on delivery. Need guidance on handling such situations.</p>
+          </div>
+          <div class="report-footer">
+            <span class="category-tag payment">Payment</span>
+            <span class="priority-indicator high">High Priority</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

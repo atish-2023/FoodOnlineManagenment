@@ -1,0 +1,75 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join us and explore amazing features</p>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" formControlName="name" placeholder="Enter your full name"
+          [class.is-invalid]="signupForm.get('name')?.invalid && signupForm.get('name')?.touched" />
+        <div *ngIf="getFieldError('name')" class="text-danger">
+          {{ getFieldError('name') }}
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" formControlName="email" placeholder="Enter your email"
+          [class.is-invalid]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" />
+        <div *ngIf="getFieldError('email')" class="text-danger">
+          {{ getFieldError('email') }}
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="userrole">Select Role</label>
+        <select id="userrole" formControlName="userrole"
+          [class.is-invalid]="signupForm.get('userrole')?.invalid && signupForm.get('userrole')?.touched">
+          <option value="" disabled>-- Choose Role --</option>
+          <option value="customer">Customer</option>
+          <option value="admin">Admin</option>
+          <option value="delivery">Delivery Staff</option>
+        </select>
+        <div *ngIf="getFieldError('userrole')" class="text-danger">
+          {{ getFieldError('userrole') }}
+        </div>
+      </div>
+
+      <div class="input-group password-group">
+        <label for="password">Password</label>
+        <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+          placeholder="Enter password "
+          [class.is-invalid]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" />
+
+        <!-- Toggle Button -->
+        <span class="toggle-password" (click)="togglePassword()">
+          <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+        </span>
+
+        <div *ngIf="getFieldError('password')" class="text-danger">
+          {{ getFieldError('password') }}
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" formControlName="confirm" placeholder="Re-enter password"
+          [class.is-invalid]="(signupForm.get('confirm')?.invalid && signupForm.get('confirm')?.touched) || (signupForm.errors?.['mismatch'] && signupForm.get('confirm')?.touched)" />
+        <div *ngIf="getFieldError('confirm')" class="text-danger">
+          {{ getFieldError('confirm') }}
+        </div>
+      </div>
+
+      <button type="submit" class="btn" [disabled]="signupForm.invalid || isSubmitting" [class.loading]="isSubmitting">
+        <span *ngIf="!isSubmitting">Sign Up</span>
+        <span *ngIf="isSubmitting">Creating Account...</span>
+      </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a class="nav-link" [routerLink]="['/login']">Login</a>
+    </p>
+  </div>
+</div>

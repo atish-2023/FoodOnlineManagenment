@@ -1,0 +1,175 @@
+/* HERO SECTION */
+.herosection {
+    background: url('/src/image3.jpg') center center / cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.herosec-content h1 {
+    color: red;
+    font-weight: 800;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.herosec-content p {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.btn-group button {
+    margin: 8px;
+    padding: 14px 32px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+}
+
+.secondary-btn {
+    background: linear-gradient(90deg, #36d1dc, #5b86e5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.secondary-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    box-shadow: 0 8px 25px rgba(91, 134, 229, 0.6);
+}
+
+
+
+
+@media (max-width: 1200px) {
+    .herosec-content {
+        padding: 0px 50px;
+    }
+
+    .herosec-content h1 {
+        font-size: 36px;
+    }
+
+    .herosec-content p {
+        font-size: 18px;
+
+    }
+
+}
+
+@media (min-width:769px) and (max-width: 991px) {
+    .herosection {
+        height: 80vh;
+    }
+
+    .herosec-content {
+        padding: 0px 100px;
+    }
+
+    .herosec-content h1 {
+        font-size: 30px;
+    }
+
+    .herosec-content p {
+        font-size: 16px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+
+
+    .herosec-content h1 {
+        font-size: 24px;
+    }
+
+    .herosec-content p {
+        font-size: 14px;
+    }
+
+    .btn-group button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .herosec-content p {
+        font-size: 12px;
+
+    }
+}
+
+@media (min-width:480px) and (max-width:768px)
+{
+     .herosection {
+        height: auto;
+        min-height: 402px;
+    }
+
+    .herosec-container {
+        background: center center / cover no-repeat;
+
+    }
+}
+
+
+
+
+@media (max-width: 480px) {
+
+    
+    .herosection {
+        height: auto;
+        min-height: 260px;
+    }
+
+    .herosec-container {
+        background: center center / cover no-repeat;
+
+    }
+
+    
+
+
+
+    .herosec-content h1 {
+        font-size: 14px;
+    }
+
+    .herosec-content p {
+        font-size: 10px;
+
+    }
+
+    .btn-group button {
+        padding: 3px 18px;
+        font-size: 12px;
+        flex-direction: column;
+    }
+
+    .btn-group
+    {
+         flex-direction: column;
+    }
+    
+
+
+}

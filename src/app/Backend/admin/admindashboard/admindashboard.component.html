@@ -1,0 +1,187 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="dashboard">
+
+
+  <aside class="sidebar" [ngClass]="{ 'active': sidebarActive }">
+
+    <div class="logo"> FoodieWorld</div>
+    <nav class="nav-links">
+      <a [routerLink]="['/orders']" routerLinkActive="active">
+        <i class="fa-solid fa-receipt"></i>
+        Orders
+      </a>
+      <a [routerLink]="['/customers']" routerLinkActive="active">
+        <i class="fa-solid fa-users"></i>
+        Customers
+      </a>
+      <a [routerLink]="['/delivery-staff']" routerLinkActive="active">
+        <i class="fa-solid fa-motorcycle"></i>
+        Delivery Staff
+      </a>
+      <a [routerLink]="['/reports']" routerLinkActive="active">
+        <i class="fa-solid fa-chart-line"></i>
+        Reports
+      </a>
+    </nav>
+  </aside>
+
+  <div class="hamburger" (click)="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <h1>Admin Dashboard</h1>
+      <div class="profile">
+        <span class="profile-trigger">
+          Welcome, Admin
+          <i class="fa-solid fa-user-shield"></i>
+        </span>
+
+        <!-- Dropdown Menu -->
+        <ul class="dropdown-menu">
+          <li>
+            <a (click)="onProfileClick()" style="cursor: pointer;">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+
+          </li>
+          <li>
+            <a (click)="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+
+
+
+    </header>
+
+    <!-- Cards -->
+    <section class="cards">
+      <div class="card gradient1">
+
+        <h2> <i class="fa-solid fa-receipt"></i> &nbsp; Total Orders</h2>
+        <p>120</p>
+      </div>
+
+      <div class="card gradient2">
+
+        <h2> <i class="fa-solid fa-indian-rupee-sign"></i> &nbsp; Total Sales</h2>
+        <p>₹58,000</p>
+      </div>
+
+      <div class="card gradient3">
+
+        <h2> <i class="fa-solid fa-pizza-slice"></i> &nbsp; Popular Dishes</h2>
+        <p>Paneer Pizza</p>
+      </div>
+
+      <div class="card gradient4">
+
+        <h2> <i class="fa-solid fa-users"></i>&nbsp; Active Users</h2>
+        <p>85</p>
+      </div>
+    </section>
+
+
+    <!-- Tables -->
+    <section class="tables">
+      <div class="table-container">
+        <h2>Recent Orders</h2>
+        <table>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Item</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>ORD101</td>
+            <td>Atish</td>
+            <td>Pizza</td>
+            <td>
+              <select>
+                <option>Pending</option>
+                <option selected>Preparing</option>
+                <option>Out for Delivery</option>
+                <option>Delivered</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>ORD102</td>
+            <td>Ramesh</td>
+            <td>Burger</td>
+            <td>
+              <select>
+                <option>Pending</option>
+                <option>Preparing</option>
+                <option>Out for Delivery</option>
+                <option selected>Delivered</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="table-container">
+        <h2>Customers</h2>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Orders</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td>Atish</td>
+            <td>10</td>
+            <td><button class="btn">Block</button></td>
+          </tr>
+          <tr>
+            <td>Ravi</td>
+            <td>2</td>
+            <td><button class="btn">Unblock</button></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- Reports with Angular Charts -->
+    <section class="reports">
+      <div class="report-card">
+        <h2>Sales Report </h2>
+        <canvas baseChart [data]="salesData" [options]="salesOptions" type="bar">
+        </canvas>
+      </div>
+
+      <div class="report-card">
+        <h2>Top Dishes </h2>
+        <canvas baseChart [data]="dishData" [options]="pieOptions" type="pie">
+        </canvas>
+      </div>
+
+      <div class="report-card">
+        <h2>Order Status </h2>
+        <canvas baseChart [data]="statusData" [options]="doughnutOptions" type="doughnut">
+        </canvas>
+      </div>
+    </section>
+
+    <!-- Router Outlet for Child Components -->
+    <section class="router-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+</div>

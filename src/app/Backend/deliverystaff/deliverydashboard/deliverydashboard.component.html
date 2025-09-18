@@ -1,0 +1,298 @@
+<!-- Mobile Menu Overlay -->
+<div class="mobile-overlay" [class.active]="isMobileMenuOpen" (click)="toggleMobileMenu()"></div>
+
+<div class="dashboard">
+    <!-- Modern Sidebar -->
+    <div class="sidebar" [class.mobile-open]="isMobileMenuOpen">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">🚗</div>
+                <span class="logo-text">DeliveryStaff</span>
+            </div>
+            <button class="close-sidebar" (click)="toggleMobileMenu()">
+                <span>&times;</span>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/deliverystaff/order-details" routerLinkActive="active" class="nav-link">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Assigned Orders</span>
+            </a>
+            <a routerLink="/deliverystaff/delivery-status" routerLinkActive="active" class="nav-link">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Delivery History</span>
+            </a>
+            <a routerLink="/deliverystaff/report-issue" routerLinkActive="active" class="nav-link">
+                <span class="nav-icon">🆘</span>
+                <span class="nav-text">Support</span>
+            </a>
+            <a routerLink="/deliverystaff/delivery-earning" routerLinkActive="active" class="nav-link">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Earnings</span>
+            </a>
+            <a routerLink="/logout" routerLinkActive="active" class="nav-link logout-link">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Mobile Hamburger Menu -->
+        <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Modern Topbar -->
+        <div class="topbar">
+            <div class="greeting-section">
+                <h1 class="greeting-title">Welcome back, Partner! 👋</h1>
+                <p class="greeting-subtitle">Here's what's happening with your deliveries today</p>
+            </div>
+            <div class="staff-info">
+                <div class="staff-details">
+                    <span class="staff-id">ID: DS-104</span>
+                    <span class="staff-name">John Delivery</span>
+                </div>
+                <div class="profile-avatar">
+                    <img src="https://i.pravatar.cc/50" alt="Profile" />
+                    <div class="status-indicator"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main">
+            <!-- Modern Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card today-orders">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Today's Orders</div>
+                        <div class="stat-change positive">+2 from yesterday</div>
+                    </div>
+                </div>
+
+                <div class="stat-card completed">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Completed</div>
+                        <div class="stat-change positive">67% success rate</div>
+                    </div>
+                </div>
+
+                <div class="stat-card earnings">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-content">
+                        <div class="stat-value">₹1,850</div>
+                        <div class="stat-label">Today's Earnings</div>
+                        <div class="stat-change positive">+₹200 bonus</div>
+                    </div>
+                </div>
+
+                <div class="stat-card pending">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-change neutral">In progress</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Active Deliveries -->
+            <section class="active-deliveries-section">
+                <div class="section-header">
+                    <h2 class="section-title">🚚 Active Deliveries</h2>
+                    <span class="section-badge">2 active</span>
+                </div>
+
+                <div class="deliveries-container">
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <div class="order-info">
+                                <h3 class="order-id">#1058</h3>
+                                <span class="order-priority high">HIGH PRIORITY</span>
+                            </div>
+                            <div class="order-time">12 min ago</div>
+                        </div>
+
+                        <div class="delivery-content">
+                            <div class="order-items">
+                                <span class="item-badge">2x Pizza</span>
+                                <span class="item-badge">1x Coke</span>
+                            </div>
+
+                            <div class="customer-info">
+                                <div class="customer-name">
+                                    <span class="icon">👤</span>
+                                    John Doe
+                                </div>
+                                <div class="customer-address">
+                                    <span class="icon">📍</span>
+                                    123 Main Street, City Center
+                                </div>
+                                <div class="customer-phone">
+                                    <span class="icon">📞</span>
+                                    +1 234 567 8900
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="delivery-actions">
+                            <select class="status-select">
+                                <option value="out-for-delivery" selected>Out for Delivery</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="issue">Issue Reported</option>
+                            </select>
+                            <button class="action-btn primary">Update Status</button>
+                            <button class="action-btn secondary">Call Customer</button>
+                        </div>
+                    </div>
+
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <div class="order-info">
+                                <h3 class="order-id">#1060</h3>
+                                <span class="order-priority medium">MEDIUM</span>
+                            </div>
+                            <div class="order-time">25 min ago</div>
+                        </div>
+
+                        <div class="delivery-content">
+                            <div class="order-items">
+                                <span class="item-badge">1x Burger</span>
+                                <span class="item-badge">2x Fries</span>
+                            </div>
+
+                            <div class="customer-info">
+                                <div class="customer-name">
+                                    <span class="icon">👤</span>
+                                    Alice Smith
+                                </div>
+                                <div class="customer-address">
+                                    <span class="icon">📍</span>
+                                    45 Sunset Blvd, West Side
+                                </div>
+                                <div class="customer-phone">
+                                    <span class="icon">📞</span>
+                                    +1 234 567 8901
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="delivery-actions">
+                            <select class="status-select">
+                                <option value="out-for-delivery" selected>Out for Delivery</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="issue">Issue Reported</option>
+                            </select>
+                            <button class="action-btn primary">Update Status</button>
+                            <button class="action-btn secondary">Call Customer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modern History + Earnings Section -->
+            <div class="bottom-section">
+                <section class="history-section">
+                    <div class="section-header">
+                        <h2 class="section-title">📈 Recent History</h2>
+                        <a href="#" class="view-all-link">View All</a>
+                    </div>
+
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-icon success">✅</div>
+                            <div class="history-content">
+                                <div class="history-order">#1056</div>
+                                <div class="history-details">Delivered to Michael • 2x Pasta</div>
+                                <div class="history-time">2 hours ago</div>
+                            </div>
+                            <div class="history-amount">₹450</div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-icon success">✅</div>
+                            <div class="history-content">
+                                <div class="history-order">#1055</div>
+                                <div class="history-details">Delivered to Sarah • 1x Sushi Box</div>
+                                <div class="history-time">3 hours ago</div>
+                            </div>
+                            <div class="history-amount">₹750</div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-icon success">✅</div>
+                            <div class="history-content">
+                                <div class="history-order">#1054</div>
+                                <div class="history-details">Delivered to Tom • 3x Sandwiches</div>
+                                <div class="history-time">4 hours ago</div>
+                            </div>
+                            <div class="history-amount">₹320</div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-icon success">✅</div>
+                            <div class="history-content">
+                                <div class="history-order">#1053</div>
+                                <div class="history-details">Delivered to Emma • 1x Salad</div>
+                                <div class="history-time">5 hours ago</div>
+                            </div>
+                            <div class="history-amount">₹280</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="earnings-section">
+                    <div class="section-header">
+                        <h2 class="section-title">💰 Earnings Overview</h2>
+                        <button class="earnings-btn">View Details</button>
+                    </div>
+
+                    <div class="earnings-chart-placeholder">
+                        <div class="chart-icon">📊</div>
+                        <div class="chart-text">
+                            <h3>Interactive Chart Coming Soon</h3>
+                            <p>Your earnings visualization will appear here</p>
+                        </div>
+                    </div>
+
+                    <div class="earnings-summary">
+                        <div class="earnings-item">
+                            <span class="earnings-label">This Week</span>
+                            <span class="earnings-value">₹8,750</span>
+                        </div>
+                        <div class="earnings-item">
+                            <span class="earnings-label">This Month</span>
+                            <span class="earnings-value">₹32,500</span>
+                        </div>
+                        <div class="earnings-item">
+                            <span class="earnings-label">Average/Day</span>
+                            <span class="earnings-value">₹1,250</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Modern Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span>&copy; 2025 FoodieWorld Delivery System</span>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>

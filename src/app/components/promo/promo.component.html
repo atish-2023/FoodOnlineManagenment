@@ -1,0 +1,36 @@
+<!-- src/app/components/promo/promo.component.html -->
+<div class="promo-section" id="promo">
+  <div class="promocontainer">
+    <!-- Left side video -->
+    <div class="promo-video">
+      <!-- Add controls temporarily for debugging; remove later if not needed -->
+      <video #promoVideo autoplay muted loop playsinline preload="metadata" crossorigin="anonymous" controls>
+        <!-- Primary: Dropbox link -->
+        <source
+          src="https://dl.dropboxusercontent.com/scl/fi/zao2lvs5boxktoiin1dty/video3compress.mp4?rlkey=pbtwmis72ihp4xmxmtvy78nvu&raw=1"
+          type="video/mp4">
+        <!-- Fallback: local asset (faster and reliable) -->
+        <source src="assets/video3compress.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Right side app download -->
+    <div class="promo-app">
+      <h2>Order Smarter with the KFC App</h2>
+      <p>Craving your favorite crispy chicken? With the KFC App, everything is just one tap away!
+        Order your meals in seconds, track deliveries in real time, and unlock exclusive app-only deals and rewards.</p>
+      <ul>
+        <li>Quick & Easy Ordering</li>
+        <li>Exclusive Offers & Discounts</li>
+        <li>Track Your Order Live</li>
+        <li>Reorder Your Favorites Anytime</li>
+      </ul>
+      <h2>Download Our App Now</h2>
+      <a href="#">
+        <!-- Consider moving this image to /src/assets and using assets/googleplay.png -->
+        <img src="/src/googleplay.png">
+      </a>
+    </div>
+  </div>
+</div>

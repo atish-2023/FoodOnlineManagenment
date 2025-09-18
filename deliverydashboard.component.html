@@ -1,0 +1,160 @@
+<!-- Delivery Staff Dashboard Component Template -->
+<div class="dashboard-container">
+  <!-- Mobile Header with Hamburger Menu -->
+  <div class="mobile-header">
+    <button class="hamburger-btn" (click)="toggleSidebar()" [class.active]="sidebarOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <h1>Delivery Panel</h1>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-content">
+      <!-- Sidebar Header -->
+      <div class="sidebar-header">
+        <h2>Delivery Panel</h2>
+        <button class="close-btn" (click)="toggleSidebar()">×</button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="nav-menu">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" (click)="setActiveLink('assigned-orders')">
+              <span class="nav-icon">📋</span>
+              Assigned Orders
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" (click)="setActiveLink('delivery-history')">
+              <span class="nav-icon">📦</span>
+              Delivery History
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" (click)="setActiveLink('report-issues')">
+              <span class="nav-icon">⚠️</span>
+              Report Issues
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link logout" (click)="logout()">
+              <span class="nav-icon">🚪</span>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content" [class.sidebar-open]="sidebarOpen">
+    <!-- Header Section -->
+    <header class="content-header">
+      <div class="header-content">
+        <h1 class="greeting">Welcome back, Delivery Staff</h1>
+        <p class="subtitle">Here's an overview of your delivery activities</p>
+      </div>
+    </header>
+
+    <!-- Stats Cards Section -->
+    <section class="stats-section">
+      <div class="stats-container">
+        <div class="stat-card active-deliveries">
+          <div class="stat-icon">🚚</div>
+          <div class="stat-info">
+            <h3>{{activeDeliveries}}</h3>
+            <p>Active Deliveries</p>
+          </div>
+        </div>
+
+        <div class="stat-card completed-deliveries">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <h3>{{completedDeliveries}}</h3>
+            <p>Completed Today</p>
+          </div>
+        </div>
+
+        <div class="stat-card earnings">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <h3>${{earnings}}</h3>
+            <p>Today's Earnings</p>
+          </div>
+        </div>
+
+        <div class="stat-card issues-reported">
+          <div class="stat-icon">🔴</div>
+          <div class="stat-info">
+            <h3>{{issuesReported}}</h3>
+            <p>Issues Reported</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders List Section -->
+    <section class="orders-section">
+      <div class="section-header">
+        <h2>Assigned Orders</h2>
+        <button class="refresh-btn" (click)="refreshOrders()">🔄 Refresh</button>
+      </div>
+
+      <div class="orders-container">
+        <div class="order-card" *ngFor="let order of assignedOrders">
+          <div class="order-header">
+            <span class="order-id">Order #{{order.id}}</span>
+            <span class="order-status" [class]="order.status.toLowerCase()">{{order.status}}</span>
+          </div>
+          
+          <div class="order-details">
+            <div class="customer-info">
+              <h4>{{order.customerName}}</h4>
+              <p class="address">📍 {{order.address}}</p>
+            </div>
+            
+            <div class="order-meta">
+              <p class="order-time">⏰ {{order.estimatedTime}}</p>
+              <p class="order-value">💵 ${{order.value}}</p>
+            </div>
+          </div>
+          
+          <div class="order-actions">
+            <button class="btn btn-primary" (click)="startDelivery(order.id)">Start Delivery</button>
+            <button class="btn btn-secondary" (click)="viewDetails(order.id)">View Details</button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="assignedOrders.length === 0">
+          <div class="empty-icon">📪</div>
+          <h3>No assigned orders</h3>
+          <p>Check back later for new delivery assignments</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Chart Placeholder -->
+    <section class="chart-section">
+      <div class="section-header">
+        <h2>Performance Overview</h2>
+      </div>
+      
+      <div class="chart-placeholder">
+        <div class="chart-content">
+          <div class="chart-icon">📊</div>
+          <h3>Performance Chart</h3>
+          <p>Weekly delivery performance and earnings chart will be displayed here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+</div>

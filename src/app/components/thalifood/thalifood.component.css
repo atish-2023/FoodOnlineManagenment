@@ -1,0 +1,37 @@
+
+/* thalifood */
+
+.thalifood {
+    max-width: 1000px;
+    margin: 24px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    background: #0b0b0d;
+    position: relative;
+  }
+  
+  .thalifood video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    object-fit: cover;
+   
+  }
+  
+  .thalifood::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45));
+    pointer-events: none;
+  }
+  
+  @media (max-width: 600px) {
+    .thalifood { 
+      margin: 0; 
+      border-radius: 0; 
+    }
+  }
+  

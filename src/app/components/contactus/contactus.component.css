@@ -1,0 +1,244 @@
+/* Contact Us Section */
+.contactus-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 60px 10%;
+    background: linear-gradient(#080808, #1A1818);
+    color: #333;
+    flex-wrap: wrap;
+}
+
+
+.contactus-form input,
+.contactus-form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+    background: black;
+    color: white;
+    /* 🔥 make text visible */
+}
+
+
+
+/* Left Side */
+.contactus-left {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contactus-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #d32f2f;
+}
+
+.contactus-header p {
+    margin: 4px 0;
+    line-height: 1.6;
+    font-size: 14px;
+    color: #fff;
+}
+
+
+.contactimp h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #d01818;
+}
+
+
+
+
+.mycontactmedia {
+    color: #fff;
+
+}
+
+.myctleft {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+
+}
+
+.myctright {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+
+
+}
+
+/* Right Side - Form */
+.contactus-right {
+    flex: 1;
+    min-width: 320px;
+
+    padding: 30px;
+    border-radius: 10px;
+
+}
+
+.contactus-form-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #d32f2f;
+}
+
+/* Form Layout */
+.contactus-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contactus-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.contactus-form label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #dbd2d7;
+
+}
+
+
+.contactus-form input {
+    background: black;
+
+}
+
+.contactus-form input,
+.contactus-form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+    background: black
+}
+
+.contactus-form input:focus,
+.contactus-form textarea:focus {
+    outline: none;
+    border: 1px solid #d32f2f;
+}
+
+/* Button */
+.form-submit button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #d32f2f;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.text-danger {
+    font-size: 15px;
+    padding-top: 5px;
+}
+
+
+@media (max-width: 1355px) and (min-width: 768px) {
+    .myctleft {
+        flex-direction: column;
+        gap: 0px;
+    }
+
+    .myctright {
+        flex-direction: column;
+        gap: 0px;
+    }
+}
+
+@media(max-width:991px) {
+
+    .myctleft,
+    .myctright {
+        justify-content: space-between;
+    }
+}
+
+@media(max-width:480px) {
+    .contactus-section {
+        flex-direction: column;
+        padding: 30px 6%;
+        gap: 25px;
+    }
+
+    .contactus-left {
+        gap: 18px;
+    }
+
+    .contactimp {
+        display: grid;
+        place-items: start;
+    }
+
+    .contactus-header {
+        width: 100%;
+        ;
+    }
+
+    .contactus-header h1 {
+        font-size: 22px;
+        text-align: start;
+    }
+
+    .contactus-header p {
+        font-size: 13px;
+        text-align: start;
+    }
+
+    .myctleft,
+    .myctright {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .contactus-right {
+        padding: 20px 0px;
+        min-width: 100%;
+    }
+
+    .contactus-form-header h2 {
+        font-size: 20px;
+        text-align: start;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-submit button {
+        font-size: .95rem;
+        padding: 12px;
+    }
+}

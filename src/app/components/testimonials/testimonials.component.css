@@ -1,0 +1,153 @@
+.testimonials {
+  background: #000000;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  color: #a76f6f;
+}
+
+.testimonials h3 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #ffffff;
+}
+
+
+.testimonial-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.testimonial-card {
+  background: #870d0d;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+}
+
+.testimonial-card p {
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.stars {
+  margin-top: 5px;
+  color: #FFD700;
+  font-size: 18px;
+}
+
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.customer img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e63946;
+  object-position: top;
+}
+
+.customer h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fdfdfd;
+}
+
+.customer span {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+
+@media (max-width: 768px) {
+  .testimonials {
+    background: #000000;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .testimonials h2 {
+    color: #a76f6f;
+  }
+
+  .testimonials h3 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+  }
+
+
+  .testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .testimonial-card {
+    background: #870d0d;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .testimonial-card p {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+
+  .stars {
+    margin-top: 5px;
+    color: #FFD700;
+    font-size: 18px;
+  }
+
+  .customer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .customer img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e63946;
+  }
+
+  .customer h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #fdfdfd;
+  }
+
+  .customer span {
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+
+}

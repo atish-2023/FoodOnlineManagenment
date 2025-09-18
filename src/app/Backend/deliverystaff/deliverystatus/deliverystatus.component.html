@@ -1,0 +1,225 @@
+<div class="delivery-status-container">
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="icon-truck">🚚</i>
+        Delivery Tracking
+      </h1>
+      <div class="delivery-stats">
+        <div class="stat-item">
+          <span class="stat-value">12</span>
+          <span class="stat-label">Delivered Today</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">3</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Active Delivery Section -->
+    <section class="active-delivery-section">
+      <div class="section-header">
+        <h2>Current Delivery</h2>
+        <div class="eta-badge">
+          <i class="icon-clock">⏰</i>
+          <span>ETA: 12 mins</span>
+        </div>
+      </div>
+
+      <div class="delivery-card active-delivery">
+        <div class="delivery-header">
+          <div class="order-info">
+            <h3>Order #FW-2024-105</h3>
+            <span class="delivery-distance">📍 2.5 km away</span>
+          </div>
+          <div class="status-badge delivering">
+            <i class="status-icon">🚗</i>
+            <span>Out for Delivery</span>
+          </div>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-tracker">
+          <div class="progress-step completed">
+            <div class="step-icon">✓</div>
+            <div class="step-info">
+              <span class="step-title">Order Accepted</span>
+              <span class="step-time">2:30 PM</span>
+            </div>
+          </div>
+          <div class="progress-step completed">
+            <div class="step-icon">👨‍🍳</div>
+            <div class="step-info">
+              <span class="step-title">Food Prepared</span>
+              <span class="step-time">2:45 PM</span>
+            </div>
+          </div>
+          <div class="progress-step completed">
+            <div class="step-icon">📦</div>
+            <div class="step-info">
+              <span class="step-title">Order Picked Up</span>
+              <span class="step-time">3:00 PM</span>
+            </div>
+          </div>
+          <div class="progress-step active">
+            <div class="step-icon">🚗</div>
+            <div class="step-info">
+              <span class="step-title">Out for Delivery</span>
+              <span class="step-time">3:15 PM</span>
+            </div>
+          </div>
+          <div class="progress-step">
+            <div class="step-icon">✅</div>
+            <div class="step-info">
+              <span class="step-title">Delivered</span>
+              <span class="step-time">ETA: 3:30 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="customer-section">
+          <h4>Delivery Address:</h4>
+          <div class="customer-card">
+            <div class="customer-info">
+              <div class="customer-name">
+                <i class="icon">👤</i>
+                <span>Atish Kumar</span>
+              </div>
+              <div class="customer-address">
+                <i class="icon">📍</i>
+                <span>123 MG Road, Koregaon Park, Pune, Maharashtra - 411001</span>
+              </div>
+              <div class="customer-phone">
+                <i class="icon">📞</i>
+                <a href="tel:+919876543210" class="phone-link">+91 98765 43210</a>
+              </div>
+            </div>
+            <div class="action-buttons">
+              <button class="btn btn-call" type="button">
+                <i class="icon">📞</i>
+                Call Customer
+              </button>
+              <button class="btn btn-navigate" type="button">
+                <i class="icon">🧮</i>
+                Navigate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Actions -->
+        <div class="delivery-actions">
+          <button class="btn btn-primary btn-large" type="button">
+            <i class="icon">✅</i>
+            Mark as Delivered
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery History Section -->
+    <section class="history-section">
+      <div class="section-header">
+        <h2>Recent Deliveries</h2>
+        <div class="view-all-link">
+          <a href="#">View All</a>
+        </div>
+      </div>
+
+      <div class="history-grid">
+        <!-- Recent Delivery 1 -->
+        <div class="delivery-card history-card">
+          <div class="delivery-header">
+            <div class="order-info">
+              <h3>Order #FW-2024-104</h3>
+              <span class="delivery-time">Delivered 1 hr ago</span>
+            </div>
+            <div class="status-badge delivered">
+              <i class="status-icon">✅</i>
+              <span>Delivered</span>
+            </div>
+          </div>
+          <div class="order-summary">
+            <p class="customer-name">Customer: Raj Patel</p>
+            <p class="order-items">1x Chicken Burger, 2x Pepsi</p>
+            <p class="delivery-location">Bandra West, Mumbai</p>
+          </div>
+          <div class="delivery-stats">
+            <div class="stat">
+              <span class="stat-label">Duration:</span>
+              <span class="stat-value">28 mins</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Distance:</span>
+              <span class="stat-value">3.2 km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Delivery 2 -->
+        <div class="delivery-card history-card">
+          <div class="delivery-header">
+            <div class="order-info">
+              <h3>Order #FW-2024-103</h3>
+              <span class="delivery-time">Delivered 2 hrs ago</span>
+            </div>
+            <div class="status-badge delivered">
+              <i class="status-icon">✅</i>
+              <span>Delivered</span>
+            </div>
+          </div>
+          <div class="order-summary">
+            <p class="customer-name">Customer: Priya Sharma</p>
+            <p class="order-items">1x Caesar Salad, 1x Orange Juice</p>
+            <p class="delivery-location">Central Bangalore</p>
+          </div>
+          <div class="delivery-stats">
+            <div class="stat">
+              <span class="stat-label">Duration:</span>
+              <span class="stat-value">35 mins</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Distance:</span>
+              <span class="stat-value">4.1 km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Delivery 3 -->
+        <div class="delivery-card history-card">
+          <div class="delivery-header">
+            <div class="order-info">
+              <h3>Order #FW-2024-102</h3>
+              <span class="delivery-time">Delivered 3 hrs ago</span>
+            </div>
+            <div class="status-badge delivered">
+              <i class="status-icon">✅</i>
+              <span>Delivered</span>
+            </div>
+          </div>
+          <div class="order-summary">
+            <p class="customer-name">Customer: Amit Singh</p>
+            <p class="order-items">2x Margherita Pizza, 1x Coke</p>
+            <p class="delivery-location">Powai, Mumbai</p>
+          </div>
+          <div class="delivery-stats">
+            <div class="stat">
+              <span class="stat-label">Duration:</span>
+              <span class="stat-value">22 mins</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Distance:</span>
+              <span class="stat-value">1.8 km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

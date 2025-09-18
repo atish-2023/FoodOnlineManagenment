@@ -1,0 +1,102 @@
+<div class="contactus-section" id="contactus">
+
+
+    <!-- Left Side -->
+    <div class="contactus-left">
+
+        <div class="contactus-header">
+            <h1>Get in Touch</h1>
+            <p>Feel free to reach out to us for any inquiries or to place an order.</p>
+            <p>Our team is always ready to assist you.</p>
+        </div>
+
+        <div class="contactimp">
+            <div class="mycontactmedia">
+                <div class="myctleft">
+
+
+                    <div class="contactus-address">
+                        <h2>Address</h2>
+                        <p>123 Main Street, City, Country</p>
+                    </div>
+
+
+                    <div class="contactus-info">
+                        <h2>Contact Information</h2>
+                        <p>Phone: +1 (123) 456-7890</p>
+                        <p>Website: www.foodwebsite.com</p>
+                    </div>
+
+
+                </div>
+
+                <div class="myctright">
+                    <div class="contactus-email">
+                        <h2>Email</h2>
+                        <p>foodorganic12&#64;website.com</p>
+
+                    </div>
+
+
+                    <div class="contactus-hours">
+                        <h2>Opening Hours</h2>
+                        <p>Mon–Sat: 9 AM – 9:30 PM</p>
+                        <p>Closed on Sunday</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="contactus-right">
+
+        <div class="contactus-form-header">
+            <h2>Your Details</h2>
+        </div>
+
+        <div class="contactus-form">
+            <form [formGroup]="contactForm">
+                <!-- Row 1: Name + Email -->
+                <!-- Row 1: Name + Email -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter Your Name" maxlength="50" required
+                            formControlName="name">
+                        <small class="text-danger">{{ formErrors.name }}</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="Enter Your Email Address" maxlength="50"
+                            name="email" required formControlName="email">
+                        <small class="text-danger">{{ formErrors.email }}</small>
+                    </div>
+                </div>
+
+                <!-- Row 2: Subject -->
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" placeholder="Enter Your Subject" maxlength="50" id="subject" name="subject"
+                        required formControlName="subject">
+                    <small class="text-danger">{{ formErrors.subject }}</small>
+                </div>
+
+                <!-- Row 3: Message -->
+                <div class="form-group">
+                    <label for="message">Comment / Questions:</label>
+                    <textarea id="message" name="message" placeholder="Enter Your Comment Here..." maxlength="500"
+                        rows="4" required formControlName="message"></textarea>
+                    <small class="text-danger">{{ formErrors.message }}</small>
+                </div>
+
+                <!-- Row 4: Submit -->
+                <div class="form-submit">
+                    <button type="button" (click)="onSubmit()">Contact Us</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
